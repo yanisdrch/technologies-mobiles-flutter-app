@@ -69,7 +69,8 @@ class CharacterDetailState extends State<CharacterDetail> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(name),
+        backgroundColor: Theme.of(context).primaryColor,
+        title: Text(name, style: Theme.of(context).textTheme.bodyLarge),
       ),
       body: StreamBuilder(
         stream: bloc.character,
@@ -94,43 +95,46 @@ class CharacterDetailState extends State<CharacterDetail> {
   }
 
   Widget buildCharacterDetail(CharacterModel character) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Center(
-            child: Container(
-              width: 200,
-              height: 300,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: NetworkImage(character.image),
-                  fit: BoxFit.cover,
+    return Container(
+      color: Theme.of(context).primaryColor,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 200,
+                height: 300,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: NetworkImage(character.image),
+                    fit: BoxFit.cover,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                borderRadius: BorderRadius.circular(10),
               ),
             ),
-          ),
-          SizedBox(height: 20),
-          DetailItem(title: 'Name', value: character.name),
-          DetailItem(title: 'House', value: character.house),
-          DetailItem(title: 'Date of Birth', value: character.dateOfBirth),
-          DetailItem(title: 'Actor', value: character.actor),
-          DetailItem(title: 'Species', value: character.species),
-          DetailItem(title: 'Gender', value: character.gender),
-          DetailItem(title: 'Ancestry', value: character.ancestry),
-          DetailItem(title: 'Eye Color', value: character.eyeColour),
-          DetailItem(title: 'Hair Color', value: character.hairColour),
-          DetailItem(title: 'Patronus', value: character.patronus),
-          DetailItem(
-              title: 'Hogwarts Student',
-              value: character.hogwartsStudent ? 'Yes' : 'No'),
-          DetailItem(
-              title: 'Hogwarts Staff',
-              value: character.hogwartsStaff ? 'Yes' : 'No'),
-          DetailItem(title: 'Alive', value: character.alive ? 'Yes' : 'No'),
-          WandDetail(wand: character.wand),
-        ],
+            SizedBox(height: 20),
+            DetailItem(title: 'Name', value: character.name),
+            DetailItem(title: 'House', value: character.house),
+            DetailItem(title: 'Date of Birth', value: character.dateOfBirth),
+            DetailItem(title: 'Actor', value: character.actor),
+            DetailItem(title: 'Species', value: character.species),
+            DetailItem(title: 'Gender', value: character.gender),
+            DetailItem(title: 'Ancestry', value: character.ancestry),
+            DetailItem(title: 'Eye Color', value: character.eyeColour),
+            DetailItem(title: 'Hair Color', value: character.hairColour),
+            DetailItem(title: 'Patronus', value: character.patronus),
+            DetailItem(
+                title: 'Hogwarts Student',
+                value: character.hogwartsStudent ? 'Yes' : 'No'),
+            DetailItem(
+                title: 'Hogwarts Staff',
+                value: character.hogwartsStaff ? 'Yes' : 'No'),
+            DetailItem(title: 'Alive', value: character.alive ? 'Yes' : 'No'),
+            WandDetail(wand: character.wand),
+          ],
+        ),
       ),
     );
   }

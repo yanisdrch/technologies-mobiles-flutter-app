@@ -28,7 +28,8 @@ class CharacterListState extends State<CharacterList> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Harry Potter Characters'),
+        backgroundColor: Theme.of(context).primaryColor,
+        title: Text('Harry Potter Characters', style: Theme.of(context).textTheme.bodyLarge),
       ),
       body: StreamBuilder(
         stream: bloc.allCharacters,
@@ -48,13 +49,17 @@ class CharacterListState extends State<CharacterList> {
     return ListView.builder(
       itemCount: snapshot.data!.length,
       itemBuilder: (BuildContext context, int index) {
-        return ListTile(
-          leading: CircleAvatar(
-            backgroundImage: NetworkImage(snapshot.data![index].image),
+        Color backgroundColor = index %2 == 0 ?Theme.of(context).colorScheme.secondary : Theme.of(context).primaryColor;
+        return Container(
+          color: backgroundColor,
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundImage: NetworkImage(snapshot.data![index].image),
+            ),
+            title: Text(snapshot.data![index].name, style: Theme.of(context).textTheme.bodyLarge,),
+            subtitle: Text(snapshot.data![index].house, style: Theme.of(context).textTheme.bodyMedium),
+            onTap: () => openDetailPage(snapshot.data![index]),
           ),
-          title: Text(snapshot.data![index].name),
-          subtitle: Text(snapshot.data![index].house),
-          onTap: () => openDetailPage(snapshot.data![index]),
         );
       },
     );
