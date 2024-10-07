@@ -101,7 +101,8 @@ class CharacterDetailState extends State<CharacterDetail> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Center(
+            if (character.image.isNotEmpty)
+                          Center(
               child: Container(
                 width: 200,
                 height: 300,
@@ -133,6 +134,8 @@ class CharacterDetailState extends State<CharacterDetail> {
                 value: character.hogwartsStaff ? 'Yes' : 'No'),
             DetailItem(title: 'Alive', value: character.alive ? 'Yes' : 'No'),
             WandDetail(wand: character.wand),
+            if (character.image.isEmpty)
+              SizedBox(height: 92),
           ],
         ),
       ),
