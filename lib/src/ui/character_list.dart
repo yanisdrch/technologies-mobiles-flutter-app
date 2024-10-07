@@ -54,7 +54,7 @@ class CharacterListState extends State<CharacterList> {
           color: backgroundColor,
           child: ListTile(
             leading: CircleAvatar(
-              backgroundImage: NetworkImage(snapshot.data![index].image),
+              backgroundImage: snapshot.data![index].image.length < 1 ? AssetImage('assets/images/placeholder.png'): NetworkImage(snapshot.data![index].image),
             ),
             title: Text(snapshot.data![index].name, style: Theme.of(context).textTheme.bodyLarge,),
             subtitle: Text(snapshot.data![index].house, style: Theme.of(context).textTheme.bodyMedium),
