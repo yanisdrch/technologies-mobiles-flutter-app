@@ -6,8 +6,8 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        primaryColor: Color(0xFF7F0909),
-        colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color(0xFFFFC500),),
+        primaryColor: Color.fromARGB(255, 31, 30, 30),
+        colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color.fromARGB(245, 31, 30, 30),),
         textTheme: TextTheme(
           bodyLarge: TextStyle(color: Color(0xFFF5F5F5)), // Texte principal
           bodyMedium: TextStyle(color: Color(0xFFF5F5F5)), // Texte secondaire
